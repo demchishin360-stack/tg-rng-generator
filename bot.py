@@ -104,6 +104,14 @@ def parse_times(value: str) -> list:
 
 def main() -> None:
     env = load_env(ENV_FILE)
+
+    tz = env.get("TZ", "UTC")
+    os.environ["TZ"] = tz
+    try:
+        time.tzset()
+    except AttributeError:
+        pass
+
     token = env.get("BOT_TOKEN", "")
     chat_id = env.get("CHANNEL_ID", "")
     send_times = parse_times(env.get("SEND_TIMES", ""))
