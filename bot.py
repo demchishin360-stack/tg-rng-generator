@@ -103,10 +103,6 @@ def parse_times(value: str) -> list:
 
 
 def main() -> None:
-    if not ENV_FILE.exists():
-        print(f"Не найден {ENV_FILE}. Скопируйте .env.example в .env и укажите настройки.")
-        return
-
     env = load_env(ENV_FILE)
     token = env.get("BOT_TOKEN", "")
     chat_id = env.get("CHANNEL_ID", "")
@@ -114,10 +110,10 @@ def main() -> None:
     interval_minutes = int(env.get("SEND_INTERVAL_MINUTES", "0") or "0")
 
     if not token:
-        print("В .env не задан BOT_TOKEN.")
+        print("В переменных окружения не задан BOT_TOKEN.")
         return
     if not chat_id:
-        print("В .env не задан CHANNEL_ID.")
+        print("В переменных окружения не задан CHANNEL_ID.")
         return
 
     if interval_minutes > 0:
@@ -125,7 +121,7 @@ def main() -> None:
     elif send_times:
         log(f"Бот запущен. Отправка в: {', '.join(send_times)}")
     else:
-        print("В .env не задан SEND_TIMES или SEND_INTERVAL_MINUTES.")
+        print("В переменных окружения не задан SEND_TIMES или SEND_INTERVAL_MINUTES.")
         return
 
     sent_minutes = set()
